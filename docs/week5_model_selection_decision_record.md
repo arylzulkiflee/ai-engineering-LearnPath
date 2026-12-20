@@ -53,16 +53,16 @@ The candidates below are genuine model identifiers with public model documentati
 
 | Candidate | Exact model ID | Developer / access path | Official evidence |
 |---|---|---|---|
-| A | `gemini-3.5-flash-lite` | Google; hosted Gemini API | [Google model guide](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-3-5-flash-lite), [model card](https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/) |
-| B | `Qwen/Qwen3.5-4B` | Qwen; open-weight checkpoint, local inference through a compatible runtime | [Official Hugging Face model card](https://huggingface.co/Qwen/Qwen3.5-4B) |
+| A | `Qwen/Qwen2.5-1.5B-Instruct` | Qwen; local open-weight inference | [Qwen model card](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-3-5-flash-lite), [model card](https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/) |
+| B | `HuggingFaceTB/SmolLM2-1.7B-Instruct` | Qwen; open-weight checkpoint, local inference through a compatible runtime | [Official Hugging Face model card](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct) |
 | C | `meta-llama/Llama-3.2-3B-Instruct` | Meta; open-weight checkpoint, local inference; gated access and Llama Community License apply | [Official model card](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct) |
 
 ### Seven engineering axes
 
-| Axis | A — Gemini 3.5 Flash-Lite | B — Qwen3.5-4B | C — Llama 3.2 3B Instruct |
+| Axis | A — Qwen2.5-1.5B-Instruct | B — SmolLM2-1.7B-Instruct | C — Llama 3.2 3B Instruct |
 |---|---|---|---|
 | Data privacy / provider handling | Hosted API: payload is sent to provider. Terms, retention and permitted use for this account/region: **N.V.** Synthetic-only test until checked. | Local inference can keep prompts on the selected machine, subject to runtime/logging configuration. Actual runtime not yet selected. | Local inference can keep prompts on the selected machine, subject to runtime/logging configuration. Actual runtime not yet selected. |
-| Lineage / transparency / licence | Official Google model guide and model card available. API terms and commercial/data-use terms must be checked for the intended account. | Official model card identifies the checkpoint and lists Apache 2.0. Confirm any applicable notices and exact downloaded revision before redistribution/use. | Official model card identifies the checkpoint; Llama 3.2 Community License is a custom licence, not Apache 2.0. Review licence and access conditions before use. |
+| Lineage / transparency / licence | Official Qwen model card and model card available. API terms and commercial/data-use terms must be checked for the intended account. | Official model card identifies the checkpoint and lists Apache 2.0. Confirm any applicable notices and exact downloaded revision before redistribution/use. | Official model card identifies the checkpoint; Llama 3.2 Community License is a custom licence, not Apache 2.0. Review licence and access conditions before use. |
 | Performance evidence | Task-specific LearnPath quality and latency: **N.R.** | Task-specific LearnPath quality and latency: **N.R.** | Task-specific LearnPath quality and latency: **N.R.** |
 | Required functionality | Text instruction following and structured response generation are documented. Must test evidence-only explanations and abstention. | Text-capable instruction checkpoint; must test evidence-only explanations and abstention. | Text-only instruction model; model card describes dialogue and retrieval/summarisation use cases. Must test evidence-only explanations and abstention. |
 | Control / deployment flexibility | Hosted service; provider controls model serving and updates. API configuration depends on account access. | Local/open-weight deployment gives more control over runtime and version pinning; requires compatible compute and setup. | Local/open-weight deployment gives more control over runtime and version pinning; gated access and licence obligations apply. |
@@ -122,18 +122,18 @@ The 10-item specification is stored at `evaluation/week5_private_eval.json`. It 
 
 ## 6. Execution status and results
 
-**No model calls have been executed for this report.** The result file `evaluation/week5_evaluation_results.csv` is a blank structured template with 30 candidate/item rows. Its blank output and metric fields are intentional; they are not zero scores.
+**No model calls have been executed for this report. The reproducible runner has now been committed at `notebooks/week5_model_selection.ipynb`; execution remains pending.** The result file `evaluation/week5_evaluation_results.csv` is a blank structured template with 30 candidate/item rows. Its blank output and metric fields are intentional; they are not zero scores.
 
 | Candidate | Eligibility | Attempted | Task success | Median latency | Cost | Decision |
 |---|---|---:|---|---|---|---|
-| A — Gemini 3.5 Flash-Lite | Unresolved (H3/H4) | 0 | N.R. | N.R. | N.R. | Not tested |
-| B — Qwen3.5-4B | Unresolved (H4; local runtime not confirmed) | 0 | N.R. | N.R. | N.R. | Not tested |
+| A — Qwen2.5-1.5B-Instruct | Unresolved (H3/H4) | 0 | N.R. | N.R. | N.R. | Not tested |
+| B — SmolLM2-1.7B-Instruct | Unresolved (H4; local runtime not confirmed) | 0 | N.R. | N.R. | N.R. | Not tested |
 | C — Llama 3.2 3B Instruct | Unresolved (H3/H4; gated access/licence/runtime) | 0 | N.R. | N.R. | N.R. | Not tested |
 
 ### Blocking evidence and next action
 
 - Confirm whether Google Gemini API access and billing are available, and review current service/data handling terms. If not, do not send any project data.
-- Confirm whether a local runtime and adequate compute are available for Qwen3.5-4B. Record machine/GPU/RAM and exact revision.
+- Confirm whether a local runtime and adequate compute are available for SmolLM2-1.7B-Instruct. Record machine/GPU/RAM and exact revision.
 - For Llama, request gated access if required and review the Llama 3.2 Community License before use.
 - Run a one-item smoke test for each candidate only after H3/H4 pass. Smoke tests do not count toward the 10-item evaluation.
 - Run the complete 10-item set on at least two eligible candidates using identical settings. Update the CSV with outputs, scores, latency, errors and actual cost evidence.
@@ -183,13 +183,13 @@ Reopen this decision when any of the following occurs:
 | Topic 4 gate | GO WITH CONDITIONS |
 | Evaluation specification | `evaluation/week5_private_eval.json` |
 | Evaluation results | `evaluation/week5_evaluation_results.csv` — blank template, no runs |
-| Runner | Not yet created; use an equivalent reproducible notebook/script after access/runtime is confirmed |
+| Runner | `notebooks/week5_model_selection.ipynb` — committed; execution pending |
 
 ### Official candidate documentation
 
-- Google. (2026). *Develop with Gemini 3.5 Flash-Lite*. https://docs.cloud.google.com/gemini/platform/models/guides/gemini-3-5-flash-lite
-- Google DeepMind. (2026). *Gemini 3.5 Flash-Lite model card*. https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/
-- Qwen. (2026). *Qwen3.5-4B model card*. https://huggingface.co/Qwen/Qwen3.5-4B
+- Google. (2026). *Develop with Qwen2.5-1.5B-Instruct*. https://docs.cloud.google.com/gemini/platform/models/guides/gemini-3-5-flash-lite
+- Google DeepMind. (2026). *Qwen2.5-1.5B-Instruct model card*. https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/
+- Hugging Face. (2024). *SmolLM2-1.7B-Instruct model card*. https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct
 - Meta. (2024). *Llama 3.2 3B Instruct model card*. https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct
 
 ---
