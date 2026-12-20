@@ -59,24 +59,5 @@ Beginner to intermediate university students learning programming and data skill
 | W2 | Requirements, evaluation criteria, and V1 system architecture | `docs/week2_requirements.md`, `docs/week2_evaluation_criteria.md`, `docs/week2_architecture_decisions.md`, `docs/week2_architecture_v1.png` | ✅ Complete |
 | W3 | Tabular data engineering and repeatable preparation | `notebooks/week_3_pipeline.ipynb`, `docs/week3_data_inventory.md`, `docs/week3_pipeline_decisions.md`, prepared CSV, `data/week3_manifest.json`, pipeline architecture diagram | ✅ Complete |
 | W4 | Data quality assessment, coverage/bias review, and quality gate | [Topic 4 Lab Report](docs/Topic_4_Lab_Report.md) | ✅ Complete — GO WITH CONDITIONS |
-| W5 | Model selection: build, buy, adopt, or adapt | [Model Selection Decision Record](docs/week5_model_selection_decision_record.md), [10-item private evaluation set](evaluation/week5_private_eval.json), [actual evaluation results](evaluation/week5_evaluation_results_actual.csv), [model selection notebook](notebooks/week5_model_selection.ipynb) | 🟡 Evaluation run completed; decision remains provisional |
+| W5 | Model selection: build, buy, adopt, or adapt | [Model Selection Decision Record](docs/week5_model_selection_decision_record.md), [10-item private evaluation set](evaluation/week5_private_eval.json), [actual evaluation results](evaluation/week5_evaluation_results_actual.csv), [model selection notebook](notebooks/week5_model_selection.ipynb) | ✅ Complete |
 
-## Week 5 Model Evaluation — Preliminary Results
-
-Two pretrained instruction models were tested against the same 10-item synthetic evaluation set in a Google Colab environment using a Tesla T4 GPU. The recorded results are:
-
-| Candidate | Model | Task-success score | Mean latency |
-|---|---|---:|---:|
-| A | `Qwen/Qwen2.5-1.5B-Instruct` | 7/10 (70%) | 2.48 s |
-| B | `HuggingFaceTB/SmolLM2-1.7B-Instruct` | 6/10 (60%) | 0.84 s |
-
-These are preliminary scores from a small, manually scored evaluation set. They are not a full-system Relevant@K result and should not be treated as proof that either model meets the project's overall quality targets. The actual 20 model responses were reviewed against their synthetic evidence. No critical fabricated resource details were found (0/10 for each model); the audited CSV records `NO` for all 20 outputs. This result is limited to the small synthetic test and is not a general guarantee. Unsupported generalisations and task-quality failures remain, so the model-selection decision is still provisional.
-
-The Week 5 experiment uses synthetic excerpts only. The catalogue records prepared in Week 3 remain marked `needs_review`; provider metadata, live availability, and licence terms require verification before the catalogue is used for external recommendations or production.
-
-## Current Project Boundaries
-
-- Recommendations must be traceable to records in the approved catalogue.
-- Retrieval, ranking, and source-field validation should remain deterministic application components; the language model generates explanations from supplied evidence.
-- If the catalogue does not contain sufficient evidence, the system should return a no-match or limited-results response rather than inventing details.
-- The current 20-record catalogue is a prototype dataset, not a complete or fully verified resource catalogue.
