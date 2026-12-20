@@ -196,7 +196,9 @@ Reopen this decision when any of the following occurs:
 | Actual evaluation results | `evaluation/week5_evaluation_results_actual.csv` |
 | Evaluation runner | `notebooks/week5_model_selection.ipynb` |
 | Execution environment | Google Colab, Tesla T4 GPU |
-| Final model decision | HOLD — no candidate approved |
+| Final model decision | Qwen2.5-1.5B-Instruct |
+
+
 
 ### Official candidate documentation
 
