@@ -70,7 +70,7 @@ Two pretrained instruction models were tested against the same 10-item synthetic
 | A | `Qwen/Qwen2.5-1.5B-Instruct` | 7/10 (70%) | 2.48 s |
 | B | `HuggingFaceTB/SmolLM2-1.7B-Instruct` | 6/10 (60%) | 0.84 s |
 
-These are preliminary scores from a small, manually scored evaluation set. They are not a full-system Relevant@K result and should not be treated as proof that either model meets the project's overall quality targets. The `critical_fabrication` field remains `REVIEW_REQUIRED` pending a separate human audit. The model-selection decision is therefore provisional.
+These are preliminary scores from a small, manually scored evaluation set. They are not a full-system Relevant@K result and should not be treated as proof that either model meets the project's overall quality targets. The actual 20 model responses were reviewed against their synthetic evidence. No critical fabricated resource details were found (0/10 for each model); the audited CSV records `NO` for all 20 outputs. This result is limited to the small synthetic test and is not a general guarantee. Unsupported generalisations and task-quality failures remain, so the model-selection decision is still provisional.
 
 The Week 5 experiment uses synthetic excerpts only. The catalogue records prepared in Week 3 remain marked `needs_review`; provider metadata, live availability, and licence terms require verification before the catalogue is used for external recommendations or production.
 
