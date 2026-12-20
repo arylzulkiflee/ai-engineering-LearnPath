@@ -1,12 +1,12 @@
 # Week 5 — Model Selection Decision Record (MSDR)
 
 **Project:** LearnPath: An Evidence-Based AI Learning Resource Recommendation System  
-**Version:** 0.1 — candidate-screening draft  
+**Version:** 0.3 — provisional HOLD after output audit  
 **Decision status:** **PENDING CONTROLLED EVALUATION — no model selected yet**  
 **Date prepared:** 2026-12-20  
 **Owner:** Project author
 
-> This record separates documentary evidence from measured results. No model inference was executed while preparing this document. Quality, latency, cost and operational scores are therefore **Not Run (N.R.)**, not estimated or copied from public benchmarks.
+ > This record separates documentary evidence from measured results. Two candidates were executed on a 10-item synthetic evaluation set; results and output-level critical-fabrication audit are recorded below.
 
 ## 1. Decision context and traceability
 
@@ -122,7 +122,7 @@ The 10-item specification is stored at `evaluation/week5_private_eval.json`. It 
 
 ## 6. Execution status and results
 
-**Execution completed for two candidates.** The notebook was run in Google Colab using a Tesla T4 GPU. Each candidate completed all 10 synthetic evaluation items, giving 20 successful model-item runs in total. The actual per-item outputs and manually assigned scores are recorded in `evaluation/week5_evaluation_results_actual.csv`.
+**Execution completed for two candidates.** The notebook was run in Google Colab using a Tesla T4 GPU. Each candidate completed all 10 synthetic evaluation items, giving 20 successful model-item runs in total. The actual per-item outputs and manually assigned scores are recorded in `evaluation/week5_evaluation_results_actual.csv` (20 outputs, scores and audit notes).
 
 ### Measured results
 
@@ -136,7 +136,8 @@ Both candidates completed all requests without recorded execution errors. SmolLM
 ### Scoring and audit limitations
 
 - The CSV contains manual binary scores (1 = meets the item rubric; 0 = does not meet it). Qwen scored 7/10 and SmolLM2 scored 6/10.
-- The `critical_fabrication` column remains `REVIEW_REQUIRED` for all rows. A separate item-by-item critical fabrication audit has not been recorded, so neither model can be claimed to have passed the zero-critical-fabrication condition.
+- The actual output text for all 20 model-item runs was inspected against the matching synthetic evidence. No invented resource title, provider, URL, prerequisite, price, duration, certificate status or learning outcome was found. The `critical_fabrication` field is therefore `NO` for all 20 rows in the audited results CSV.
+- This is a limited output-level audit of 10 synthetic items per model, not a guarantee against fabrication on other inputs. Unsupported generalisations remain a separate evidence-grounding weakness: Qwen E02 adds broad pedagogical claims, and Qwen E07 infers that prior intermediate experience is typically advanced.
 - Cost is recorded as `N/A_LOCAL` because both checkpoints were run locally in Colab. This does not mean the experiment was cost-free; GPU usage, compute allocation and operational costs were not monetised.
 - The notebook's saved summary output predates manual scoring and displays zero scored items. The manually scored CSV is the current source of truth for task-success scores. Re-run the notebook's summary cell after loading the reviewed CSV if an updated displayed summary is required.
 - Model revisions were not pinned to immutable commit hashes in the recorded run. Exact revision pinning is required for a fully reproducible rerun.
@@ -153,7 +154,7 @@ The current evidence is insufficient to approve either candidate:
 
 - Qwen achieved the higher task-success score (70%) but did not reach the 80% target.
 - SmolLM2 was faster (0.84 s mean latency) but achieved a lower task-success score (60%).
-- The critical-fabrication audit remains incomplete for both models.
+- The output-level audit found zero critical fabricated resource details in this 20-response sample. This satisfies the zero-count condition for this mini-evaluation only; it does not establish general safety or reliability.
 - The evaluation contains only 10 synthetic cases and does not establish performance on the full catalogue or representative learner requests.
 
 For the next iteration, retain both as experimental candidates. Improve the prompt and response validation, audit every output for critical fabrication, and expand the evaluation set before making a final adoption decision. Keep retrieval, ranking and source-field validation deterministic and separate from generation. Do not fine-tune at this stage.
@@ -184,7 +185,7 @@ Reopen this decision when any of the following occurs:
 
 | Field | Value |
 |---|---|
-| MSDR version | 0.2 — provisional HOLD after mini-evaluation |
+| MSDR version | 0.3 — provisional HOLD after output-level critical-fabrication audit |
 | Prepared / updated | 2026-12-20 |
 | Owner | Project author |
 | Topic 3 audited output | `data/pipeline_v1/tabular/prepared_table.csv` |
@@ -205,4 +206,4 @@ Reopen this decision when any of the following occurs:
 
 ---
 
-**Current lab status:** Candidate comparison, private evaluation design, two-model execution and manual task-success scoring are documented. Critical-fabrication auditing and a final model approval remain outstanding. The current decision is HOLD, not a final model selection.
+**Current lab status:** Candidate comparison, private evaluation design, two-model execution, manual task-success scoring and the 20-response critical-fabrication audit are documented. Zero critical fabricated resource details were found in this synthetic mini-evaluation. Final model approval remains on HOLD because neither candidate reached the 80% task-success target and the evaluation is small. The current decision is HOLD, not a final model selection.
