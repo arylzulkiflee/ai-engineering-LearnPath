@@ -1,12 +1,12 @@
 # Week 5 — Model Selection Decision Record (MSDR)
 
 **Project:** LearnPath: An Evidence-Based AI Learning Resource Recommendation System  
-**Version:** 0.3 — provisional HOLD after output audit  
-**Decision status:** **PENDING CONTROLLED EVALUATION — no model selected yet**  
+**Version:** 0.4 — provisional Qwen selection after mini-evaluation  
+**Decision status:** **PROVISIONALLY SELECTED — Qwen2.5-1.5B-Instruct**  
 **Date prepared:** 2026-12-20  
 **Owner:** Project author
 
- > This record separates documentary evidence from measured results. Two candidates were executed on a 10-item synthetic evaluation set; results and output-level critical-fabrication audit are recorded below.
+> This record separates documentary evidence from measured results. Two candidates were executed on a 10-item synthetic evaluation set; results and the output-level critical-fabrication audit are recorded below. Qwen is provisionally selected for continued prototype development, not production approval.
 
 ## 1. Decision context and traceability
 
@@ -53,20 +53,20 @@ The candidates below are genuine model identifiers with public model documentati
 
 | Candidate | Exact model ID | Developer / access path | Official evidence |
 |---|---|---|---|
-| A | `Qwen/Qwen2.5-1.5B-Instruct` | Qwen; local open-weight inference | [Qwen model card](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-3-5-flash-lite), [model card](https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/) |
-| B | `HuggingFaceTB/SmolLM2-1.7B-Instruct` | Qwen; open-weight checkpoint, local inference through a compatible runtime | [Official Hugging Face model card](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct) |
+| A | `Qwen/Qwen2.5-1.5B-Instruct` | Qwen; open-weight checkpoint, run locally in Google Colab for this evaluation | [Official Qwen model card](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct) |
+| B | `HuggingFaceTB/SmolLM2-1.7B-Instruct` | Hugging FaceTB; open-weight checkpoint, run locally in Google Colab for this evaluation | [Official Hugging Face model card](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct) |
 | C | `meta-llama/Llama-3.2-3B-Instruct` | Meta; open-weight checkpoint, local inference; gated access and Llama Community License apply | [Official model card](https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct) |
 
 ### Seven engineering axes
 
 | Axis | A — Qwen2.5-1.5B-Instruct | B — SmolLM2-1.7B-Instruct | C — Llama 3.2 3B Instruct |
 |---|---|---|---|
-| Data privacy / provider handling | Hosted API: payload is sent to provider. Terms, retention and permitted use for this account/region: **N.V.** Synthetic-only test until checked. | Local inference can keep prompts on the selected machine, subject to runtime/logging configuration. Actual runtime not yet selected. | Local inference can keep prompts on the selected machine, subject to runtime/logging configuration. Actual runtime not yet selected. |
+| Data privacy / provider handling | Local inference in Google Colab was used for the mini-evaluation; prompts were processed in that runtime rather than sent to a hosted model API. Colab/runtime logging and data-handling terms still apply. | Local inference in Google Colab was used for the mini-evaluation; prompts were processed in that runtime rather than sent to a hosted model API. Colab/runtime logging and data-handling terms still apply. | Local inference can keep prompts on the selected machine, subject to runtime/logging configuration. Actual runtime not yet selected. |
 | Lineage / transparency / licence | Official Qwen model card and model card available. API terms and commercial/data-use terms must be checked for the intended account. | Official model card identifies the checkpoint and lists Apache 2.0. Confirm any applicable notices and exact downloaded revision before redistribution/use. | Official model card identifies the checkpoint; Llama 3.2 Community License is a custom licence, not Apache 2.0. Review licence and access conditions before use. |
 | Performance evidence | Task-specific LearnPath quality and latency: **N.R.** | Task-specific LearnPath quality and latency: **N.R.** | Task-specific LearnPath quality and latency: **N.R.** |
 | Required functionality | Text instruction following and structured response generation are documented. Must test evidence-only explanations and abstention. | Text-capable instruction checkpoint; must test evidence-only explanations and abstention. | Text-only instruction model; model card describes dialogue and retrieval/summarisation use cases. Must test evidence-only explanations and abstention. |
-| Control / deployment flexibility | Hosted service; provider controls model serving and updates. API configuration depends on account access. | Local/open-weight deployment gives more control over runtime and version pinning; requires compatible compute and setup. | Local/open-weight deployment gives more control over runtime and version pinning; gated access and licence obligations apply. |
-| Cost / total cost of ownership | API price, token usage, free tier and billing for the user's region/account: **N.V.** | No per-request provider fee for local use, but compute, storage, electricity and setup time are not zero; hardware cost is **N.V.** | Similar local compute/storage/maintenance costs; hardware and access overhead are **N.V.** |
+| Control / deployment flexibility | Open-weight checkpoint allows local deployment and more control over runtime and versioning; requires compatible compute and setup. | Local/open-weight deployment gives more control over runtime and version pinning; requires compatible compute and setup. | Local/open-weight deployment gives more control over runtime and version pinning; gated access and licence obligations apply. |
+| Cost / total cost of ownership | Local Colab GPU compute was used; no monetary cost was calculated. Compute allocation, hardware and operational costs are not zero. | No per-request provider fee for local use, but compute, storage, electricity and setup time are not zero; hardware cost is **N.V.** | Similar local compute/storage/maintenance costs; hardware and access overhead are **N.V.** |
 | Engineering / operational effort | Likely simplest integration if API access is approved; network, key management, quotas and provider changes remain operational dependencies. | Requires model download, runtime compatibility, sufficient memory and performance tuning. | Requires gated model access approval, licence review, model download and runtime compatibility. |
 
 **Evidence limits:** Public model cards and vendor guides are not a substitute for the controlled LearnPath mini evaluation. No benchmark score from a model card is used as a LearnPath result.
@@ -79,12 +79,12 @@ Hard constraints are gates; a candidate with an unresolved applicable hard const
 |---|---|---|---|---|
 | H1 | Evaluation inputs must be authorised and contain no restricted catalogue records or personal data. | HARD | Synthetic practice excerpts only for this mini evaluation; no real unverified catalogue data. | PASS for the authored synthetic test set; recheck before any future data change. |
 | H2 | Candidate must support text input and text output sufficient for grounded recommendation explanations. | HARD | Official model documentation must confirm text input/output and intended instruction use. | Documentary capability identified for A, B and C; implementation smoke test pending. |
-| H3 | Model use and access path must be permitted. | HARD | Check provider/API terms or model licence, gated access, account permissions and intended use before execution. | A: unresolved terms/account; B: licence identified, local runtime unverified; C: licence/access review and gated access unresolved. No candidate is yet cleared for execution. |
-| H4 | Candidate must be accessible in a controlled, reproducible environment. | HARD | Record exact model ID/revision, runtime, configuration and successful smoke test. | PENDING for all candidates. |
+| H3 | Model use and access path must be permitted. | HARD | Review the applicable model licence, access conditions and intended use before deployment or redistribution. | A and B were successfully loaded and run locally for this synthetic evaluation. Formal project-use/licence review should still be completed before wider deployment. C was not executed. |
+| H4 | Candidate must be accessible in a controlled, reproducible environment. | HARD | Record exact model ID/revision, runtime, configuration and successful smoke test. | A and B completed 10/10 runs in Google Colab on a Tesla T4 GPU. Immutable model revision hashes were not recorded, so exact rerun reproducibility remains incomplete. C was not executed. |
 | S1 | Maximise task success and groundedness. | SOFT priority 1 | Highest score under the predefined 0/1 rubric; zero critical fabricated details is a non-negotiable acceptance condition. | N.R. |
 | S2 | Minimise median latency, cost and engineering effort. | SOFT priority 2 | Measure under identical inputs and record actual cost basis; compare trade-offs. | N.R. |
 
-**Eligibility decision:** All three candidates remain **UNRESOLVED / NOT CLEARED FOR EXECUTION** until H3 and H4 are verified. The synthetic test set is prepared, but a documentary shortlist is not the same as an eligible model run.
+**Eligibility decision:** Qwen and SmolLM2 were accessible and completed the documented synthetic mini-evaluation. Qwen is selected provisionally for prototype development based on the stronger task-success result. This is not production clearance: licence/access review, immutable revision pinning and broader evaluation remain outstanding. Llama 3.2 was compared from documentation only and was not executed.
 
 ## 5. Private mini-evaluation design
 
@@ -148,16 +148,13 @@ The proposed task-quality target is 80%. Neither candidate reached it in this mi
 
 ## 7. Provisional decision and trade-offs
 
-**Decision: HOLD — do not select a final model for LearnPath integration yet.**
+**Decision: PROVISIONAL SELECT — Qwen/Qwen2.5-1.5B-Instruct for the LearnPath prototype.**
 
-The current evidence is insufficient to approve either candidate:
+Qwen is selected as the preferred model for continued prototype development because it achieved the higher task-success result (7/10, 70%), compared with 6/10 (60%) for SmolLM2. Qwen also recorded zero critical fabricated resource details in the 10 audited outputs and achieved a mean inference latency of 2.48 seconds (p90: 4.31 seconds) in the local Colab run. Although SmolLM2 was faster, Qwen performed better against the task-success rubric.
 
-- Qwen achieved the higher task-success score (70%) but did not reach the 80% target.
-- SmolLM2 was faster (0.84 s mean latency) but achieved a lower task-success score (60%).
-- The output-level audit found zero critical fabricated resource details in this 20-response sample. This satisfies the zero-count condition for this mini-evaluation only; it does not establish general safety or reliability.
-- The evaluation contains only 10 synthetic cases and does not establish performance on the full catalogue or representative learner requests.
+This is a **provisional engineering selection**, not a claim that Qwen has passed every acceptance target. Qwen remains below the proposed 80% task-success target, and the 10-item synthetic evaluation is too small to establish general performance. The zero-fabrication result applies only to the 10 Qwen outputs audited in this experiment. The latency measurement covers local generation, not end-to-end retrieval and response time.
 
-For the next iteration, retain both as experimental candidates. Improve the prompt and response validation, audit every output for critical fabrication, and expand the evaluation set before making a final adoption decision. Keep retrieval, ranking and source-field validation deterministic and separate from generation. Do not fine-tune at this stage.
+Proceed with Qwen as the primary prototype candidate. Improve the prompt and deterministic response validation, expand the evaluation set to 30–50 cases, and rerun the evaluation before production approval. Keep retrieval, ranking and source-field validation deterministic and separate from generation. Do not fine-tune at this stage.
 
 ## 8. Adaptation / intervention decision
 
@@ -185,7 +182,7 @@ Reopen this decision when any of the following occurs:
 
 | Field | Value |
 |---|---|
-| MSDR version | 0.3 — provisional HOLD after output-level critical-fabrication audit |
+| MSDR version | 0.4 — provisional Qwen selection after output-level critical-fabrication audit |
 | Prepared / updated | 2026-12-20 |
 | Owner | Project author |
 | Topic 3 audited output | `data/pipeline_v1/tabular/prepared_table.csv` |
@@ -196,7 +193,7 @@ Reopen this decision when any of the following occurs:
 | Actual evaluation results | `evaluation/week5_evaluation_results_actual.csv` |
 | Evaluation runner | `notebooks/week5_model_selection.ipynb` |
 | Execution environment | Google Colab, Tesla T4 GPU |
-| Final model decision | Qwen2.5-1.5B-Instruct |
+| Final model decision | PROVISIONAL SELECT — `Qwen/Qwen2.5-1.5B-Instruct` for prototype development; not yet approved for production |
 
 
 
@@ -208,4 +205,4 @@ Reopen this decision when any of the following occurs:
 
 ---
 
-**Current lab status:** Candidate comparison, private evaluation design, two-model execution, manual task-success scoring and the 20-response critical-fabrication audit are documented. Zero critical fabricated resource details were found in this synthetic mini-evaluation. Final model approval remains on HOLD because neither candidate reached the 80% task-success target and the evaluation is small. The current decision is HOLD, not a final model selection.
+**Current lab status:** Candidate comparison, private evaluation design, two-model execution, manual task-success scoring and the 20-response critical-fabrication audit are documented. Qwen2.5-1.5B-Instruct is provisionally selected as the preferred model for the LearnPath prototype because it achieved 70% task success, compared with 60% for SmolLM2, with zero critical fabricated resource details in its 10 audited outputs. Qwen has not yet reached the proposed 80% task-success target. Expand the evaluation, improve prompt and deterministic validation, and rerun before production approval.
