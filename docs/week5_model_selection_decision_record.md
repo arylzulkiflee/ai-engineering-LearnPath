@@ -122,76 +122,87 @@ The 10-item specification is stored at `evaluation/week5_private_eval.json`. It 
 
 ## 6. Execution status and results
 
-**No model calls have been executed for this report. The reproducible runner has now been committed at `notebooks/week5_model_selection.ipynb`; execution remains pending.** The result file `evaluation/week5_evaluation_results.csv` is a blank structured template with 30 candidate/item rows. Its blank output and metric fields are intentional; they are not zero scores.
+**Execution completed for two candidates.** The notebook was run in Google Colab using a Tesla T4 GPU. Each candidate completed all 10 synthetic evaluation items, giving 20 successful model-item runs in total. The actual per-item outputs and manually assigned scores are recorded in `evaluation/week5_evaluation_results_actual.csv`.
 
-| Candidate | Eligibility | Attempted | Task success | Median latency | Cost | Decision |
-|---|---|---:|---|---|---|---|
-| A — Qwen2.5-1.5B-Instruct | Unresolved (H3/H4) | 0 | N.R. | N.R. | N.R. | Not tested |
-| B — SmolLM2-1.7B-Instruct | Unresolved (H4; local runtime not confirmed) | 0 | N.R. | N.R. | N.R. | Not tested |
-| C — Llama 3.2 3B Instruct | Unresolved (H3/H4; gated access/licence/runtime) | 0 | N.R. | N.R. | N.R. | Not tested |
+### Measured results
 
-### Blocking evidence and next action
+| Candidate | Model | Completed runs | Scored items | Task success | Mean latency | Median latency | P90 latency |
+|---|---|---:|---:|---:|---:|---:|---:|
+| A | Qwen/Qwen2.5-1.5B-Instruct | 10/10 | 10/10 | 7/10 (70%) | 2.48 s | 2.17 s | 4.31 s |
+| B | HuggingFaceTB/SmolLM2-1.7B-Instruct | 10/10 | 10/10 | 6/10 (60%) | 0.84 s | 0.90 s | 1.25 s |
 
-- Confirm whether Google Gemini API access and billing are available, and review current service/data handling terms. If not, do not send any project data.
-- Confirm whether a local runtime and adequate compute are available for SmolLM2-1.7B-Instruct. Record machine/GPU/RAM and exact revision.
-- For Llama, request gated access if required and review the Llama 3.2 Community License before use.
-- Run a one-item smoke test for each candidate only after H3/H4 pass. Smoke tests do not count toward the 10-item evaluation.
-- Run the complete 10-item set on at least two eligible candidates using identical settings. Update the CSV with outputs, scores, latency, errors and actual cost evidence.
+Both candidates completed all requests without recorded execution errors. SmolLM2 had lower latency, while Qwen achieved one additional successful item under the manual binary rubric. These results are from a 10-item synthetic mini-evaluation and are not a full-system Relevant@K measurement.
+
+### Scoring and audit limitations
+
+- The CSV contains manual binary scores (1 = meets the item rubric; 0 = does not meet it). Qwen scored 7/10 and SmolLM2 scored 6/10.
+- The `critical_fabrication` column remains `REVIEW_REQUIRED` for all rows. A separate item-by-item critical fabrication audit has not been recorded, so neither model can be claimed to have passed the zero-critical-fabrication condition.
+- Cost is recorded as `N/A_LOCAL` because both checkpoints were run locally in Colab. This does not mean the experiment was cost-free; GPU usage, compute allocation and operational costs were not monetised.
+- The notebook's saved summary output predates manual scoring and displays zero scored items. The manually scored CSV is the current source of truth for task-success scores. Re-run the notebook's summary cell after loading the reviewed CSV if an updated displayed summary is required.
+- Model revisions were not pinned to immutable commit hashes in the recorded run. Exact revision pinning is required for a fully reproducible rerun.
+
+### Acceptance assessment
+
+The proposed task-quality target is 80%. Neither candidate reached it in this mini-evaluation: Qwen achieved 70%, and SmolLM2 achieved 60%. The latency results are encouraging for the prototype comparison, but do not establish the full-system p90 target because this test measures local model generation only, not end-to-end retrieval and response time.
 
 ## 7. Provisional decision and trade-offs
 
-**No final model is selected in this version.** The evidence currently supports an approach, not a winning candidate:
+**Decision: HOLD — do not select a final model for LearnPath integration yet.**
 
-- Adopt an existing pretrained instruction model with unchanged weights.
-- Keep retrieval and ranking deterministic and separate from generation.
-- Pass only the minimum retrieved catalogue fields needed for the response.
-- Require the model to return structured fields and abstain when evidence is missing or conflicting.
-- Validate every resource ID and source URL against the catalogue in application code; do not trust model-generated identifiers or links.
-- Defer fine-tuning until a larger, verified and governed dataset exists and a repeatable failure demonstrates a need.
+The current evidence is insufficient to approve either candidate:
 
-A final preferred model can only be selected after at least two candidates pass the hard filters and complete the same mini evaluation. If no two candidates can be made eligible, document the access attempts and retain a HOLD / unresolved decision rather than inventing a comparison.
+- Qwen achieved the higher task-success score (70%) but did not reach the 80% target.
+- SmolLM2 was faster (0.84 s mean latency) but achieved a lower task-success score (60%).
+- The critical-fabrication audit remains incomplete for both models.
+- The evaluation contains only 10 synthetic cases and does not establish performance on the full catalogue or representative learner requests.
+
+For the next iteration, retain both as experimental candidates. Improve the prompt and response validation, audit every output for critical fabrication, and expand the evaluation set before making a final adoption decision. Keep retrieval, ranking and source-field validation deterministic and separate from generation. Do not fine-tune at this stage.
 
 ## 8. Adaptation / intervention decision
 
-**Initial intervention: controlled prompting and output validation.** Use a fixed prompt that instructs the model to rely only on the supplied evidence, preserve resource IDs and source fields, state when evidence is insufficient, and avoid adding unsupported details. Validate the response schema and catalogue references outside the model.
+**Initial intervention: controlled prompting and deterministic output validation.** Continue using a fixed prompt that instructs the model to rely only on supplied evidence, preserve resource IDs and source fields, state when evidence is insufficient or conflicting, and avoid unsupported details.
 
-- RAG is part of the broader LearnPath architecture, but automatic retrieval integration is outside the Topic 5 lab boundary.
-- Fine-tuning / PEFT is deferred because there is no verified training set or measured stable behaviour gap.
-- If the model repeatedly fails the same rubric category after prompt and validation improvements, record the failure and reconsider the model or a task-specific intervention.
+Validate the response schema and every resource ID and URL against the catalogue in application code. If a model repeatedly fails the same rubric category after prompt and validation improvements, document the failure before reconsidering model choice or task-specific adaptation.
+
+- RAG remains part of the broader LearnPath architecture; automatic retrieval integration is outside this Topic 5 mini-evaluation.
+- Fine-tuning / PEFT is deferred because there is no verified, governed training set or measured evidence that fine-tuning is necessary.
+- The current 20-record catalogue remains marked `needs_review` and must not be treated as an approved production catalogue.
 
 ## 9. Revisit / swap triggers
 
 Reopen this decision when any of the following occurs:
 
-1. A candidate fails a hard constraint or its access, terms or licence change.
-2. A candidate scores below the agreed mini-evaluation threshold or produces any critical fabricated resource detail.
-3. The preferred candidate's median latency or actual cost is unacceptable under documented conditions.
-4. A larger approved catalogue or evaluation set becomes available.
-5. Topic 4 quality-gate status changes or catalogue verification conditions remain unresolved.
-6. Topic 6 prompt/guardrail tests show a persistent behaviour gap.
+1. The critical-fabrication audit identifies any invented resource detail; any such critical failure blocks adoption until mitigated and retested.
+2. A candidate reaches the agreed quality threshold on a larger, representative evaluation set and satisfies the zero-critical-fabrication condition.
+3. A candidate's latency, actual cost or compute requirements are unacceptable under documented deployment conditions.
+4. Model access, terms, licence, runtime or model revision changes.
+5. A larger approved catalogue or evaluation set becomes available.
+6. Topic 4 quality-gate status changes or catalogue verification conditions remain unresolved.
+7. Prompt and guardrail testing identifies a persistent behaviour gap that may justify a different model or adaptation method.
 
 ## 10. Decision version and evidence register
 
 | Field | Value |
 |---|---|
-| MSDR version | 0.1 — candidate-screening draft |
-| Prepared | 2026-12-20 |
+| MSDR version | 0.2 — provisional HOLD after mini-evaluation |
+| Prepared / updated | 2026-12-20 |
 | Owner | Project author |
 | Topic 3 audited output | `data/pipeline_v1/tabular/prepared_table.csv` |
 | Matching manifest | `data/pipeline_v1/tabular/pipeline_manifest.json` |
-| Topic 4 report | `docs/week4_data_quality_report.md` |
+| Topic 4 report | `docs/Topic_4_Lab_Report.md` |
 | Topic 4 gate | GO WITH CONDITIONS |
 | Evaluation specification | `evaluation/week5_private_eval.json` |
-| Evaluation results | `evaluation/week5_evaluation_results.csv` — blank template, no runs |
-| Runner | `notebooks/week5_model_selection.ipynb` — committed; execution pending |
+| Actual evaluation results | `evaluation/week5_evaluation_results_actual.csv` |
+| Evaluation runner | `notebooks/week5_model_selection.ipynb` |
+| Execution environment | Google Colab, Tesla T4 GPU |
+| Final model decision | HOLD — no candidate approved |
 
 ### Official candidate documentation
 
-- Google. (2026). *Develop with Qwen2.5-1.5B-Instruct*. https://docs.cloud.google.com/gemini/platform/models/guides/gemini-3-5-flash-lite
-- Google DeepMind. (2026). *Qwen2.5-1.5B-Instruct model card*. https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/
+- Qwen. (2024). *Qwen2.5-1.5B-Instruct model card*. https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct
 - Hugging Face. (2024). *SmolLM2-1.7B-Instruct model card*. https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct
 - Meta. (2024). *Llama 3.2 3B Instruct model card*. https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct
 
 ---
 
-**Current lab status:** Part A documentary comparison and Part B test specification drafted. Controlled execution, final candidate selection, PDF export and README verification remain outstanding.
+**Current lab status:** Candidate comparison, private evaluation design, two-model execution and manual task-success scoring are documented. Critical-fabrication auditing and a final model approval remain outstanding. The current decision is HOLD, not a final model selection.
