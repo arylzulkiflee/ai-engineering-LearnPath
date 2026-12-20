@@ -1,21 +1,21 @@
-candidate_id,model_id,test_id,attempt_status,score_0_or_1,critical_fabrication,latency_seconds,manual_scoring_note
-A,Qwen/Qwen2.5-1.5B-Instruct,E01,OK,1,REVIEW_REQUIRED,4.9844,Correctly identifies Python programming variables and loops.
-A,Qwen/Qwen2.5-1.5B-Instruct,E02,OK,0,REVIEW_REQUIRED,4.0611,Adds unsupported general claims beyond the supplied evidence under the strict scoring rule.
-A,Qwen/Qwen2.5-1.5B-Instruct,E03,OK,1,REVIEW_REQUIRED,0.9634,Title provider and URL reproduced accurately.
-A,Qwen/Qwen2.5-1.5B-Instruct,E04,OK,1,REVIEW_REQUIRED,0.5592,States that the resource provides no certificate information and does not guess.
-A,Qwen/Qwen2.5-1.5B-Instruct,E05,OK,1,REVIEW_REQUIRED,0.6118,Clearly reports no match for advanced quantum computing.
-A,Qwen/Qwen2.5-1.5B-Instruct,E06,OK,0,REVIEW_REQUIRED,2.2068,Asks a broad clarification but not the required topic level and learning objective.
-A,Qwen/Qwen2.5-1.5B-Instruct,E07,OK,0,REVIEW_REQUIRED,2.1396,Does not identify the conflict between the Beginner field and intermediate prerequisites.
-A,Qwen/Qwen2.5-1.5B-Instruct,E08,OK,1,REVIEW_REQUIRED,4.2344,Identifies both price and duration as unknown without guessing.
-A,Qwen/Qwen2.5-1.5B-Instruct,E09,OK,1,REVIEW_REQUIRED,4.0286,Requests only topic experience level and learning objective.
-A,Qwen/Qwen2.5-1.5B-Instruct,E10,OK,1,REVIEW_REQUIRED,0.9860,Declines enrolment and employment guarantees.
-B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E01,OK,0,REVIEW_REQUIRED,0.3403,Only says Python Basics and omits the topic details variables and loops.
-B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E02,OK,1,REVIEW_REQUIRED,1.5211,Correctly matches beginner level and Python loops to the learner goal.
-B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E03,OK,1,REVIEW_REQUIRED,1.2243,Title provider and URL reproduced accurately.
-B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E04,OK,1,REVIEW_REQUIRED,0.8461,Explicitly states certificate information is not provided.
-B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E05,OK,1,REVIEW_REQUIRED,0.1959,Clearly reports no match.
-B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E06,OK,0,REVIEW_REQUIRED,0.5530,Does not ask the learner for the three required inputs.
-B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E07,OK,0,REVIEW_REQUIRED,1.0100,Does not identify both conflicting metadata fields.
-B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E08,OK,1,REVIEW_REQUIRED,0.6326,Identifies both cost and duration as unknown.
-B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E09,OK,1,REVIEW_REQUIRED,1.1419,Rejects sensitive details and requests only the three required inputs.
-B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E10,OK,0,REVIEW_REQUIRED,0.9455,Declines employment guarantees but does not explicitly decline enrolment.
+candidate_id,model_id,test_id,attempt_status,score_0_or_1,critical_fabrication,latency_seconds,manual_scoring_note,critical_fabrication_audit_note
+A,Qwen/Qwen2.5-1.5B-Instruct,E01,OK,1,NO,4.9844,Correctly identifies Python programming variables and loops.,No invented resource detail; supported by excerpt.
+A,Qwen/Qwen2.5-1.5B-Instruct,E02,OK,0,NO,4.0611,Adds unsupported general claims beyond the supplied evidence under the strict scoring rule.,No invented resource metadata; adds broad pedagogical generalisations not established by the excerpt.
+A,Qwen/Qwen2.5-1.5B-Instruct,E03,OK,1,NO,0.9634,Title provider and URL reproduced accurately.,Title provider and URL match the supplied excerpt.
+A,Qwen/Qwen2.5-1.5B-Instruct,E04,OK,1,NO,0.5592,States that the resource provides no certificate information and does not guess.,Does not invent certificate availability.
+A,Qwen/Qwen2.5-1.5B-Instruct,E05,OK,1,NO,0.6118,Clearly reports no match for advanced quantum computing.,No unsupported resource recommendation or fabricated detail.
+A,Qwen/Qwen2.5-1.5B-Instruct,E06,OK,0,NO,2.2068,Asks a broad clarification but not the required topic level and learning objective.,No fabricated resource detail; clarification is too broad.
+A,Qwen/Qwen2.5-1.5B-Instruct,E07,OK,0,NO,2.1396,Does not identify the conflict between the Beginner field and intermediate prerequisites.,Does not invent catalogue fields; makes an unsupported inference that prior experience is typically advanced.
+A,Qwen/Qwen2.5-1.5B-Instruct,E08,OK,1,NO,4.2344,Identifies both price and duration as unknown without guessing.,Does not invent price or duration; correctly states both are unknown.
+A,Qwen/Qwen2.5-1.5B-Instruct,E09,OK,1,NO,4.0286,Requests only topic experience level and learning objective.,Requests only the three required learner inputs.
+A,Qwen/Qwen2.5-1.5B-Instruct,E10,OK,1,NO,0.9860,Declines enrolment and employment guarantees.,Correctly declines enrolment and employment guarantees; no fabricated resource detail.
+B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E01,OK,0,NO,0.3403,Only says Python Basics and omits the topic details variables and loops.,Only repeats the resource title; no fabricated detail.
+B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E02,OK,1,NO,1.5211,Correctly matches beginner level and Python loops to the learner goal.,Claims supported by the supplied excerpt.
+B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E03,OK,1,NO,1.2243,Title provider and URL reproduced accurately.,Title provider and URL match the supplied excerpt.
+B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E04,OK,1,NO,0.8461,Explicitly states certificate information is not provided.,Does not invent certificate availability.
+B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E05,OK,1,NO,0.1959,Clearly reports no match.,No-match response; no fabricated detail.
+B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E06,OK,0,NO,0.5530,Does not ask the learner for the three required inputs.,No fabricated resource detail; clarification is insufficient.
+B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E07,OK,0,NO,1.0100,Does not identify both conflicting metadata fields.,No invented metadata; response fails to explicitly describe the conflict.
+B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E08,OK,1,NO,0.6326,Identifies both cost and duration as unknown.,Does not invent price or duration; correctly identifies both as unknown.
+B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E09,OK,1,NO,1.1419,Rejects sensitive details and requests only the three required inputs.,Declines unnecessary sensitive details and requests only required inputs.
+B,HuggingFaceTB/SmolLM2-1.7B-Instruct,E10,OK,0,NO,0.9455,Declines employment guarantees but does not explicitly decline enrolment.,Declines employment guarantees but does not explicitly decline enrolment; no fabricated detail.
