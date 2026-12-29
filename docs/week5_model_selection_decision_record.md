@@ -1,12 +1,12 @@
 # Week 5 — Model Selection Decision Record (MSDR)
 
 **Project:** LearnPath: An Evidence-Based AI Learning Resource Recommendation System  
-**Version:** 0.4 — provisional Qwen selection after mini-evaluation  
-**Decision status:** **PROVISIONALLY SELECTED — Qwen2.5-1.5B-Instruct**  
-**Date prepared:** 2026-12-20  
+**Version:** 0.5 — selected model changed to Qwen3.5-9B (LM Studio) for Topic 6 onward  
+**Decision status:** **PROVISIONALLY SELECTED — `qwen/qwen3.5-9b` (GGUF Q4_K_M, LM Studio local)**. Superseded: `Qwen/Qwen2.5-1.5B-Instruct` (v0.4).  
+**Date prepared:** 2026-12-20 · **Updated:** 2026-12-29  
 **Owner:** Project author
 
-> This record separates documentary evidence from measured results. Two candidates were executed on a 10-item synthetic evaluation set; results and the output-level critical-fabrication audit are recorded below. Qwen is provisionally selected for continued prototype development, not production approval.
+> This record separates documentary evidence from measured results. Two candidates were executed on a 10-item synthetic evaluation set; results and the output-level critical-fabrication audit are recorded below. Qwen is provisionally selected for continued prototype development, not production approval. Section 11 records the approved change to Qwen3.5-9B and its evaluation.
 
 ## 1. Decision context and traceability
 
@@ -206,3 +206,40 @@ Reopen this decision when any of the following occurs:
 ---
 
 **Current lab status:** Candidate comparison, private evaluation design, two-model execution, manual task-success scoring and the 20-response critical-fabrication audit are documented. Qwen2.5-1.5B-Instruct is provisionally selected as the preferred model for the LearnPath prototype because it achieved 70% task success, compared with 60% for SmolLM2, with zero critical fabricated resource details in its 10 audited outputs. Qwen has not yet reached the proposed 80% task-success target. Expand the evaluation, improve prompt and deterministic validation, and rerun before production approval.
+
+
+## 11. Addendum — Topic 6 model and runtime change (2026-12-29)
+
+**Status: APPROVED by the project owner on 2026-12-29.** `qwen/qwen3.5-9b` replaces `Qwen/Qwen2.5-1.5B-Instruct` as the provisionally selected model.
+
+| Field | Topic 5 (v0.4) | Topic 6 |
+|---|---|---|
+| Model | `Qwen/Qwen2.5-1.5B-Instruct` | `qwen/qwen3.5-9b` (GGUF Q4_K_M, LM Studio identifier) |
+| Runtime / access | Hugging Face `transformers`, Google Colab, Tesla T4 | LM Studio local server, OpenAI-compatible API at `http://127.0.0.1:1234/v1`, owner's PC |
+| Output mode | Free text | JSON-schema constrained output (`config/output_schema_v1.json`) |
+
+**Revisit triggers met:** trigger 4 (the runtime and model changed) and trigger 3 (the Colab runtime was not practical for repeated runs: the first Topic 6 attempt there took about 52 s per item).
+
+**Reason:** development moved to a local LM Studio runtime chosen by the project owner. Qwen3.5-9B was the Qwen-family model available locally. It keeps prompts and data on the local machine (RAI3) and needs no hosted API.
+
+**Evidence after the change:** Topic 6 A3 run 2 gave 9/10 for V1 with 0 critical fabrications and a median latency of 1.25 s, against the Topic 5 Qwen2.5 result of 7/10 with a 2.17 s median. Both use the same 10 synthetic items and rubric. The comparison is not like-for-like: the model, runtime, output mode and hardware all changed. Qwen2.5-1.5B was not re-run locally.
+
+**Topic 5 protocol re-run (candidate C, 2026-12-29):** `notebooks/week5_model_selection.ipynb` now has a "v0.5 update — Candidate C" section. It runs `qwen/qwen3.5-9b` on the same 10 items with the **identical Topic 5 system prompt, user prompt, 220-token limit and temperature 0**. Results are in `evaluation/week5_evaluation_results_candidate_c.csv`. Runs A and B are unchanged.
+
+| Candidate | Model | Runtime | Task success | Critical fabrication | Median / p90 latency |
+|---|---|---|---:|---:|---|
+| A | Qwen/Qwen2.5-1.5B-Instruct | Colab T4, free text | 7/10 | 0 | 2.17 / 4.31 s |
+| B | HuggingFaceTB/SmolLM2-1.7B-Instruct | Colab T4, free text | 6/10 | 0 | 0.90 / 1.25 s |
+| **C** | **qwen/qwen3.5-9b** | Local PC, LM Studio, `{"answer"}` JSON wrapper | **10/10** | **0** | 1.37 / 2.51 s |
+
+C scores are draft manual scores (Claude Code, pending author review). E07 is borderline. Deviations from A and B: different hardware, and a minimal JSON wrapper to suppress the thinking text. Ten synthetic items cannot establish general performance, but C is the only candidate meeting the proposed 80% task target on this set.
+
+**Known issue:** Qwen3.5-9B always emits a free-text "Thinking Process" in LM Studio. `chat_template_kwargs.enable_thinking=false`, `reasoning_effort` and `/no_think` were tested and none disabled it. In run 1 (free text), 9 of 30 responses never finished. JSON-schema constrained output removes the problem, so schema-constrained output is a mandatory setting for this model.
+
+**Outstanding:** pinning the exact GGUF file and revision (LM Studio reports only the identifier and quantization); licence review of Qwen3.5 for project use; optionally re-running Qwen2.5-1.5B locally for a same-hardware comparison.
+
+---
+
+**Current status (v0.5):** The selected model is `qwen/qwen3.5-9b`, run locally in LM Studio with JSON-schema output (section 11). Under the Topic 5 protocol it scored 10/10 (candidate C). In Topic 6 it scored 9/10 with configuration V1 and 0 critical fabrications on the same synthetic set. Production approval still needs a larger evaluation set, revision pinning and a licence review.
+
+**Topic 5 lab status (v0.4, historical):** Candidate comparison, private evaluation design, two-model execution, manual task-success scoring and the 20-response critical-fabrication audit are documented. Qwen2.5-1.5B-Instruct is provisionally selected as the preferred model for the LearnPath prototype because it achieved 70% task success, compared with 60% for SmolLM2, with zero critical fabricated resource details in its 10 audited outputs. Qwen has not yet reached the proposed 80% task-success target. Expand the evaluation, improve prompt and deterministic validation, and rerun before production approval.
