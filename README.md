@@ -60,8 +60,7 @@ Beginner to intermediate university students learning programming and data skill
 | W3 | Tabular data engineering and repeatable preparation | `notebooks/week_3_pipeline.ipynb`, `docs/week3_data_inventory.md`, `docs/week3_pipeline_decisions.md`, prepared CSV, `data/week3_manifest.json`, pipeline architecture diagram | ✅ Complete |
 | W4 | Data quality assessment, coverage/bias review, and quality gate | [Topic 4 Lab Report](docs/Topic_4_Lab_Report.md) | ✅ Complete — GO WITH CONDITIONS |
 | W5 | Model selection: build, buy, adopt, or adapt | [Model Selection Decision Record](docs/week5_model_selection_decision_record.md), [10-item private evaluation set](evaluation/week5_private_eval.json), [actual evaluation results](evaluation/week5_evaluation_results_actual.csv), [model selection notebook](notebooks/week5_model_selection.ipynb) | ✅ Complete |
-
-| W6 | AI integration: prompt engineering, structured outputs and guardrails | [Integration report](docs/week6_integration_report.md), [AI service](src/ai_service.py), [integration bundle](config/integration_bundle_v1.json) | ⚠️ Prototype evaluation — provisional; detailed results and private test data are retained locally |
+| W6 | AI integration: prompt engineering, structured outputs and guardrails | [Integration report](docs/week6_integration_report.md), [AI service](src/ai_service.py), [integration bundle](config/integration_bundle_v1.json) | ✅ Complete |
 
 ## Current model selection (Week 5 v0.5)
 
