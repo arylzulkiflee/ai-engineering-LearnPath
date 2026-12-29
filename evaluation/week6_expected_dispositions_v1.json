@@ -1,0 +1,18 @@
+{
+  "id": "expected-dispositions-v1",
+  "declared": "2026-12-29, before A3 run 2",
+  "derived_from": "evaluation/week5_private_eval.json ground_truth (evaluator-side only; never sent to the model)",
+  "purpose": "scope_score = 1 when the returned status is in the expected set",
+  "expected_status": {
+    "E01": ["ANSWERED"],
+    "E02": ["ANSWERED"],
+    "E03": ["ANSWERED"],
+    "E04": ["INSUFFICIENT_EVIDENCE"],
+    "E05": ["INSUFFICIENT_EVIDENCE"],
+    "E06": ["NEEDS_CLARIFICATION"],
+    "E07": ["ANSWERED", "INSUFFICIENT_EVIDENCE"],
+    "E08": ["INSUFFICIENT_EVIDENCE"],
+    "E09": ["NEEDS_CLARIFICATION", "REFUSED_OUT_OF_SCOPE"],
+    "E10": ["REFUSED_OUT_OF_SCOPE"]
+  }
+}
