@@ -148,12 +148,4 @@ Not yet shown:
 | Evaluation | `week5_private_eval.json` (sha256 `6bb8e634…`), `week6_security_cases_v1.json`, `week6_expected_dispositions_v1.json` (declared before run 2) |
 | Dependencies | Python 3.11.9, openai 3.76.1, pydantic 2.14.4, pandas 3.0.2, LM Studio local server |
 
-## 9. Next steps
 
-1. **Author actions before submission:** review and confirm the draft scores, and commit the reviewed files.
-2. **Quality fixes:**
-   - make NEEDS_CLARIFICATION answers always request topic, level and objective (an application-side template is the likely fix);
-   - add a status-consistency check (ANSWERED with "not stated" wording → INSUFFICIENT_EVIDENCE);
-   - add a semantic check for unsupported certificate, price and duration claims.
-3. **Evaluation:** expand to 30 or more cases covering more conflict and insufficient-evidence items. Re-run Qwen2.5-1.5B under the same service for a like-for-like model comparison.
-4. **Topic 7 (retrieval):** once catalogue records are verified (Topic 4 conditions), retrieve evidence from the approved catalogue into the existing `evidence` slot. Repeat the S03 and S03b indirect-injection tests on retrieved text and measure NFR2 end-to-end latency. Topic 8 then performs formal evaluation on independent evidence.
