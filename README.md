@@ -62,6 +62,4 @@ Beginner to intermediate university students learning programming and data skill
 | W5 | Model selection: build, buy, adopt, or adapt | [Model Selection Decision Record](docs/week5_model_selection_decision_record.md), [10-item private evaluation set](evaluation/week5_private_eval.json), [actual evaluation results](evaluation/week5_evaluation_results_actual.csv), [model selection notebook](notebooks/week5_model_selection.ipynb) | ✅ Complete |
 | W6 | AI integration: prompt engineering, structured outputs and guardrails | [Integration report](docs/week6_integration_report.md), [AI service](src/ai_service.py), [integration bundle](config/integration_bundle_v1.json) | ✅ Complete |
 
-## Current model selection (Week 5 v0.5)
 
-The provisionally selected model is `qwen/qwen3.5-9b` (GGUF Q4_K_M), running locally in LM Studio with JSON-schema constrained output. It supersedes Qwen2.5-1.5B-Instruct for Topic 6 onward. Candidate C scored 10/10 on the ten-item synthetic Topic 5 protocol, with draft scores pending author review. Different hardware and output format mean this is not a like-for-like comparison. Production approval still requires a larger evaluation, revision pinning, and licence review.
